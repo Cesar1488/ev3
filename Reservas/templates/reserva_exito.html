@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Reserva Exitosa{% endblock %}
+
+{% block content %}
+    {% if reserva %}
+        <div class="alert alert-success">
+            <h1 class="alert-heading">🎉 ¡Reserva Creada Exitosamente!</h1>
+            <p>Tu reserva para la sala <strong>{{ reserva.sala.nombre }}</strong> ha sido confirmada.</p>
+        </div>
+        
+        <div class="card p-4">
+            <h3>Detalles de la Reserva</h3>
+            <p><strong>Sala:</strong> {{ reserva.sala.nombre }}</p>
+            <p><strong>RUT:</strong> {{ reserva.rut }}</p>
+            <hr>
+            <p><strong>Hora de Inicio:</strong> {{ reserva.hora_comienzo|date:"d M Y H:i" }}</p>
+            <p><strong>Hora de Término:</strong> {{ reserva.hora_termino|date:"d M Y H:i"}}</p>
+        </div>
+        <a href="{% url 'home' %}" class="btn btn-primary mt-3">Volver a la lista de salas</a>
+    {% else %}
+        <div class="alert alert-warning">
+            <p>No hay reserva reciente para mostrar.</p>
+            <a href="{% url 'home' %}" class="btn btn-primary">Ir a Salas</a>
+        </div>
+    {% endif %}
+{% endblock content %}

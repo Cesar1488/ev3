@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Salas Disponibles{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Salas de Estudio</h1>
+
+{% for item in salas %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">{{ item.sala.nombre }} (Capacidad: {{ item.sala.capacidad }})</h5>
+            
+            {% if item.disponible %}
+                <p class="text-success fw-bold">Disponible para reserva</p>
+                <a href="{% url 'reservar' %}?sala={{ item.sala.id }}" class="btn btn-primary btn-sm">Reservar 2 horas</a>
+            {% else %}
+                {% if item.reserva_activa %}
+                    <p class="text-danger fw-bold">Reservada</p>
+                    <p class="card-text">Libre a partir de: <span class="fw-bold">{{ item.reserva_activa.hora_termino|date:"d M H:i" }}</span></p> 
+                {% else %}
+                    <p class="text-warning fw-bold">No disponible por administración</p>
+                {% endif %}
+            {% endif %}
+            
+            <a href="{% url 'detalle_sala' item.sala.id %}" class="btn btn-link">Ver Detalle</a>
+        </div>
+    </div>
+{% endfor %}
+{% endblock content %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Reservar Sala{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Reservar Sala </h1>
+    <p class="text-muted">La reserva se realizará por 2 horas a partir de este momento.</p>
+
+    <form method="post" class="card p-4">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    <p class="mb-0">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if initial_sala_id %}
+            <div class="mb-3">
+                <label class="form-label fw-bold">Sala a Reservar:</label>
+                <p>{{ form.sala.value|default_if_none:"" }}</p>
+                {{ form.sala.as_hidden }} 
+            </div>
+        {% else %}
+            <div class="mb-3">
+                {{ form.sala.label_tag }}
+                {{ form.sala }}
+                {% if form.sala.errors %}<div class="text-danger">{{ form.sala.errors }}</div>{% endif %}
+            </div>
+        {% endif %}
+        
+        <div class="mb-3">
+            {{ form.rut.label_tag }}
+            {{ form.rut }}
+            {% if form.rut.errors %}<div class="text-danger">{{ form.rut.errors }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.hora_termino.label_tag }}
+            {{ form.hora_termino }}
+            {% if form.hora_termino.errors %}
+            <div class="text-danger">
+                {form.hora_termino.errors}
+            </div>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="btn btn-success mt-3">Confirmar Reserva</button>
+    </form>
+{% endblock content %}

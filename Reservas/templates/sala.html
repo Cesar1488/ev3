@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle de Sala - {{ sala.nombre }}{% endblock %}
+
+{% block content %}
+    <h1 class="mb-3">{{ sala.nombre }}</h1>
+    <p class="lead">Capacidad Máxima: <strong>{{ sala.capacidad }} personas</strong></p>
+
+    <hr>
+    
+    {% if reserva %}
+        <div class="alert alert-danger">
+            <h4 class="alert-heading">Sala Reservada</h4>
+            <p><strong>Desde:</strong> {{ reserva.hora_comienzo|date:"d M Y H:i" }}</p>
+            <p><strong>Hasta:</strong> {{ reserva.hora_termino|date:"d M Y H:i"}}</p>
+        </div>
+    {% else %}
+        {% if sala.habilitada %}
+            <div class="alert alert-success">
+                <h4 class="alert-heading">¡Sala Disponible!</h4>
+                <p>Puedes reservarla ahora por un máximo de 2 horas.</p>
+                <a href="{% url 'reservar' %}?sala={{ sala.id }}" class="btn btn-primary">Reservar ahora</a>
+            </div>
+        {% else %}
+             <div class="alert alert-warning">
+                <h4 class="alert-heading">Sala Deshabilitada</h4>
+                <p>Esta sala no se encuentra disponible para reserva por motivos administrativos.</p>
+            </div>
+        {% endif %}
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="btn btn-secondary mt-3">Volver a la lista</a>
+{% endblock content %}
